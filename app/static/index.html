@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1220"><title>TrustVault — Secure document sharing</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">✦</span><span>trust<span class="brand-light">vault</span><small>PRIVATE BY DESIGN</small></span></a>
+      <div class="top-actions"><span class="secure-pill"><i></i> Secure workspace</span><span id="user-label" class="user-label"></span><button id="logout-btn" class="button button-ghost hidden">Sign out</button></div>
+    </header>
+
+    <section id="auth-view" class="auth-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> YOUR FILES. YOUR RULES.</div>
+        <h1>Confidentiality,<br><em>under control.</em></h1>
+        <p class="hero-text">Share sensitive documents with confidence. Every permission is checked on the server, every important action leaves a trace, and revoked access means revoked.</p>
+        <div class="hero-points"><div><span class="point-icon">◈</span><span><b>Private by default</b><small>Your uploads start with you alone.</small></span></div><div><span class="point-icon">⌁</span><span><b>Permission-aware</b><small>View and download are different powers.</small></span></div><div><span class="point-icon">◎</span><span><b>Accountable activity</b><small>Review a verifiable audit history.</small></span></div></div>
+      </div>
+      <div class="auth-card panel">
+        <div class="auth-tabs"><button class="tab active" data-tab="login">Sign in</button><button class="tab" data-tab="register">Create account</button></div>
+        <div class="card-heading"><span class="tiny-label">WELCOME TO TRUSTVAULT</span><h2 id="auth-title">Your secure space.</h2><p id="auth-subtitle">Sign in to manage your protected documents.</p></div>
+        <form id="auth-form"><label>Username<input name="username" autocomplete="username" minlength="3" maxlength="32" placeholder="e.g. meera_01" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="10" placeholder="At least 10 characters" required></label><button class="button button-primary full" id="auth-submit">Continue <span>→</span></button></form>
+        <p class="form-note">Passwords are hashed before they are stored. Sessions are validated by the server.</p>
+      </div>
+    </section>
+
+    <section id="app-view" class="hidden">
+      <div class="welcome-row"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRIVATE WORKSPACE</div><h1>Your documents,<br><em>on your terms.</em></h1><p class="hero-text">A clear view of what you own, what is shared with you, and what happened along the way.</p></div><div class="status-card panel"><div class="status-icon">✓</div><div><b>Protection active</b><small>Server-side access checks enabled</small></div><span class="status-dot"></span></div></div>
+      <div class="stats-grid"><div class="stat-card panel"><span class="stat-icon">▤</span><small>YOU OWN</small><strong id="owned-count">0</strong><span>Private documents</span></div><div class="stat-card panel"><span class="stat-icon">⇢</span><small>SHARED WITH YOU</small><strong id="shared-count">0</strong><span>Active permissions</span></div><div class="stat-card panel"><span class="stat-icon">⌁</span><small>SECURITY EVENTS</small><strong id="event-count">0</strong><span>Visible audit records</span></div></div>
+      <div class="content-grid">
+        <section class="panel section-card"><div class="section-heading"><div><span class="tiny-label">YOUR PRIVATE LIBRARY</span><h2>Documents</h2></div><button id="refresh-btn" class="icon-button" title="Refresh">↻</button></div>
+          <div class="upload-zone" id="upload-zone"><div class="upload-symbol">↑</div><div><b>Drop a file here or <label class="file-label" for="file-input">browse</label></b><small>PDF, TXT, DOCX, PNG, JPG or CSV · Up to 15 MB</small></div><input id="file-input" type="file" accept=".pdf,.txt,.docx,.png,.jpg,.jpeg,.csv"></div>
+          <div class="doc-tabs"><button class="doc-tab active" data-doc-tab="owned">Owned by me <span id="owned-tab-count">0</span></button><button class="doc-tab" data-doc-tab="shared">Shared with me <span id="shared-tab-count">0</span></button></div>
+          <div id="document-list" class="document-list"><div class="empty-state">Your library is ready. Upload your first document to get started.</div></div>
+        </section>
+        <aside class="right-column"><section class="panel section-card"><div class="section-heading"><div><span class="tiny-label">TRUST, BUT VERIFY</span><h2>Activity trail</h2></div><button id="verify-btn" class="verify-button">Verify chain</button></div><div id="verify-result" class="verify-result hidden"></div><div id="audit-list" class="audit-list"><div class="empty-state">Your activity will appear here.</div></div></section>
+        <section class="security-note"><div class="note-icon">◇</div><div><b>Security is not a button.</b><p>TrustVault checks ownership and current permissions on every document request—not just what the interface displays.</p></div></section></aside>
+      </div>
+    </section>
+    <footer><span>TRUSTVAULT <b>·</b> SECURE DOCUMENT SHARING</span><span>Built around least privilege & accountability</span></footer>
+  </main>
+  <div id="toast" class="toast" role="status"></div>
+  <dialog id="share-dialog" class="modal panel"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form><span class="tiny-label">GRANT ACCESS</span><h2>Share this document</h2><p class="modal-description" id="share-doc-name"></p><form id="share-form"><label>Share with<select name="username" id="recipient-select" required><option value="">Choose a user</option></select></label><label>Permission<select name="permission"><option value="view">View only — cannot download</option><option value="download">View + download</option></select></label><button class="button button-primary full">Grant access <span>→</span></button></form></dialog>
+  <dialog id="shares-dialog" class="modal panel"><form method="dialog"><button class="modal-close" aria-label="Close">×</button></form><span class="tiny-label">ACCESS CONTROL</span><h2>People with access</h2><p class="modal-description" id="shares-doc-name"></p><div id="shares-list" class="shares-list"></div></dialog>
+  <script src="/static/app.js"></script>
+</body></html>
