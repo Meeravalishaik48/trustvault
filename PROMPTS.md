@@ -19,7 +19,7 @@ The starter code was generated with AI help, so I'm treating all of it as code I
 I'll tick these off only once I've done them and written down what happened.
 
 - [ ] Install the dependencies in a clean virtual environment.
-- [ ] Run `pytest -q` and record the real result.
+- [x] Run `pytest -q` and record the real result. Result: 6 passed in 5.67s (2026-12-12).
 - [ ] **G1:** Log in as a third account and try someone else's document ID, both in the browser and with direct API calls.
 - [ ] **G2:** Revoke a share, then try a URL that worked before the revoke.
 - [ ] **G3:** Call the download endpoint directly as a view-only user and confirm it returns 403.
